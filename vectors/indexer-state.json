@@ -1,0 +1,632 @@
+{
+  "spec": "drc420-state/1",
+  "checkpoint": "drc420-checkpoint/1",
+  "network": "regtest",
+  "description": "Worked indexer log. Each event is one inscription with the chain facts an indexer reads from its transaction: `bound` (the body is the committed envelope of vin[0], whole in one transaction), `op_index`, `spent` (inscription ids carried by the inputs at the start of the transaction), `spends_title` (a canonical ÐMaps title is among them), and `outputs` (lowercase hex scriptPubKey and koinu value as a decimal string). Events are in canonical order. A conformant indexer MUST produce the listed results, delta and state_root after every height, and the listed snapshot_hash. Blocks with no delta leave the root unchanged. Scripts: aa… is the royalty recipient (A), bb… a minter (B), cc… someone else (C).",
+  "genesis_root": "ff02ece29f2d61110f0df87bf359abbaa5d5d61c442e65e2e9f8c8ff264dc3b3",
+  "blocks": [
+    {
+      "height": 100,
+      "events": [
+        {
+          "type": "inscription",
+          "id": "d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":2,\"price\":250000000,\"name\":\"Doge Orbit\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "1111111111111111111111111111111111111111111111111111111111111111i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "valid deploy: spends its source; output 0 is the royalty recipient"
+        },
+        {
+          "type": "inscription",
+          "id": "d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":500,\"price\":0}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "1111111111111111111111111111111111111111111111111111111111111111i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914cccccccccccccccccccccccccccccccccccccccc88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "second deploy of the same source (a later holder): the first deploy wins"
+        },
+        {
+          "type": "inscription",
+          "id": "d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"2222222222222222222222222222222222222222222222222222222222222222i0\",\"max\":2,\"price\":250000000}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914cccccccccccccccccccccccccccccccccccccccc88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "copycat: does not spend the source it names, so it proves nothing"
+        },
+        {
+          "type": "inscription",
+          "id": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"3333333333333333333333333333333333333333333333333333333333333333i0\",\"max\":2,\"price\":250000000}",
+          "bound": false,
+          "op_index": 0,
+          "spent": [
+            "3333333333333333333333333333333333333333333333333333333333333333i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "classic reveal: a relayer could rewrite the body, so it is not a carrier"
+        },
+        {
+          "type": "inscription",
+          "id": "d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"4444444444444444444444444444444444444444444444444444444444444444i0\",\"max\":2,\"price\":250000000}",
+          "bound": true,
+          "op_index": 1,
+          "spent": [
+            "4444444444444444444444444444444444444444444444444444444444444444i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "not i0"
+        },
+        {
+          "type": "inscription",
+          "id": "d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6d6i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"5555555555555555555555555555555555555555555555555555555555555555i0\",\"max\":2,\"price\":1000000}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "5555555555555555555555555555555555555555555555555555555555555555i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "6a0568656c6c6f",
+              "value": "0"
+            }
+          ],
+          "comment": "paid deploy whose recipient is OP_RETURN: nobody could ever be paid"
+        },
+        {
+          "type": "inscription",
+          "id": "d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"5555555555555555555555555555555555555555555555555555555555555555i0\",\"max\":2,\"price\":0}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "5555555555555555555555555555555555555555555555555555555555555555i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "6a0568656c6c6f",
+              "value": "0"
+            }
+          ],
+          "comment": "the rejected deploy did not use up the source; a free deploy with the same recipient is fine"
+        },
+        {
+          "type": "inscription",
+          "id": "d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"6666666666666666666666666666666666666666666666666666666666666666i0\",\"max\":10,\"price\":100000000,\"gate\":\"dogemap\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "6666666666666666666666666666666666666666666666666666666666666666i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "gated deploy: minters must spend a ÐMaps title"
+        }
+      ],
+      "results": [
+        "ok",
+        "already_deployed",
+        "no_source_spend",
+        "unbound",
+        "not_i0",
+        "bad_recipient",
+        "ok",
+        "ok"
+      ],
+      "delta": [
+        "+D 1111111111111111111111111111111111111111111111111111111111111111i0 d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1i0 2 250000000 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+        "+D 5555555555555555555555555555555555555555555555555555555555555555i0 d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7i0 2 0 open 6a0568656c6c6f",
+        "+D 6666666666666666666666666666666666666666666666666666666666666666i0 d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8i0 10 100000000 dogemap 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac"
+      ],
+      "delta_text_sha256": "1c92def7b7b65470f7f045877aed8df4cf82aa1afd4bd0bba8da6d45cf98196b",
+      "state_root": "166f38d6f1089bce619910796f0f3ba1e4ff814fa799c229c4aa9ccf07804052",
+      "snapshot_hash": "98615bdf7bbde9abea7b99edfa45b8c5bb7b47744266303cd68a1b9ca6a2e78a"
+    },
+    {
+      "height": 101,
+      "events": [
+        {
+          "type": "inscription",
+          "id": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "249999999"
+            },
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "underpaid by one koinu"
+        },
+        {
+          "type": "inscription",
+          "id": "e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2e2i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914cccccccccccccccccccccccccccccccccccccccc88ac",
+              "value": "250000000"
+            },
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "paid, but to a different script"
+        },
+        {
+          "type": "inscription",
+          "id": "e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3e3i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": false,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "250000000"
+            }
+          ],
+          "comment": "classic reveal: not a carrier, and it does not use up an edition"
+        },
+        {
+          "type": "inscription",
+          "id": "e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "150000000"
+            },
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            },
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "100000000"
+            }
+          ],
+          "comment": "paid across two outputs to the recipient: 150000000 + 100000000 = price, edition 1"
+        },
+        {
+          "type": "inscription",
+          "id": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "300000000"
+            }
+          ],
+          "comment": "overpaying is fine, edition 2 (max reached)"
+        },
+        {
+          "type": "inscription",
+          "id": "e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6e6i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "250000000"
+            }
+          ],
+          "comment": "sold out: the payment is spent, the mint is ignored"
+        },
+        {
+          "type": "inscription",
+          "id": "e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7e7i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "250000000"
+            }
+          ],
+          "comment": "mint names the source, not the deploy inscription"
+        },
+        {
+          "type": "inscription",
+          "id": "e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8e8i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"9999999999999999999999999999999999999999999999999999999999999999i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "250000000"
+            }
+          ],
+          "comment": "never deployed"
+        },
+        {
+          "type": "inscription",
+          "id": "e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"5555555555555555555555555555555555555555555555555555555555555555i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "free mint (price 0) needs no payment, edition 1"
+        },
+        {
+          "type": "inscription",
+          "id": "eaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeaeai0",
+          "content_type": "image/png",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"5555555555555555555555555555555555555555555555555555555555555555i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "not a text or JSON inscription"
+        }
+      ],
+      "results": [
+        "underpaid",
+        "underpaid",
+        "unbound",
+        "ok",
+        "ok",
+        "sold_out",
+        "no_deploy",
+        "no_deploy",
+        "ok",
+        "media_type"
+      ],
+      "delta": [
+        "+M 1111111111111111111111111111111111111111111111111111111111111111i0 1 e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4i0",
+        "+M 1111111111111111111111111111111111111111111111111111111111111111i0 2 e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5i0",
+        "+M 5555555555555555555555555555555555555555555555555555555555555555i0 1 e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9i0"
+      ],
+      "delta_text_sha256": "22e2c71ccfc78adc110197e7a645314e9b09e4db0c59a91d82be051122b08f8e",
+      "state_root": "b37b8afaeec7de9d7b78193ca6d7d410edd2ff8c66efa7b5dae8d43416b65755",
+      "snapshot_hash": "ed89997c3d466640a22f996ac43f34ab63f954c3956c5f8bd4d9db64cba9634f"
+    },
+    {
+      "height": 102,
+      "events": [
+        {
+          "type": "inscription",
+          "id": "ebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebebi0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"6666666666666666666666666666666666666666666666666666666666666666i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "100000000"
+            }
+          ],
+          "comment": "gated mint, paid, but no ÐMaps title spent"
+        },
+        {
+          "type": "inscription",
+          "id": "ececececececececececececececececececececececececececececececececi0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"6666666666666666666666666666666666666666666666666666666666666666i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": true,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "99999999"
+            }
+          ],
+          "comment": "gated mint spends a title but underpays"
+        },
+        {
+          "type": "inscription",
+          "id": "ededededededededededededededededededededededededededededededededi0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"6666666666666666666666666666666666666666666666666666666666666666i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": true,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "100000000"
+            }
+          ],
+          "comment": "gated mint: title spent and paid, edition 1"
+        }
+      ],
+      "results": [
+        "no_title_spend",
+        "underpaid",
+        "ok"
+      ],
+      "delta": [
+        "+M 6666666666666666666666666666666666666666666666666666666666666666i0 1 ededededededededededededededededededededededededededededededededi0"
+      ],
+      "delta_text_sha256": "443aa7a1c1c81a432bb86719147720b54001063ccc2bac6b50456aa4e095a33f",
+      "state_root": "27ff140e1426864d49257271bb5c9248d0cc91b56552a65028e451592d851fbe",
+      "snapshot_hash": "9e3ef51def43b03f407e5397184c34f31a93c2565dcb911a3c152fd5feebd0f6"
+    },
+    {
+      "height": 103,
+      "events": [],
+      "results": [],
+      "delta": [],
+      "delta_text_sha256": null,
+      "state_root": "27ff140e1426864d49257271bb5c9248d0cc91b56552a65028e451592d851fbe",
+      "snapshot_hash": "758442ff850b6c891a623a473383484e480587c5cd51d940b602de70a0392b7d"
+    },
+    {
+      "height": 104,
+      "events": [
+        {
+          "type": "inscription",
+          "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeei0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"7777777777777777777777777777777777777777777777777777777777777777i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "mint ordered before its deploy in the same block"
+        },
+        {
+          "type": "inscription",
+          "id": "d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"7777777777777777777777777777777777777777777777777777777777777777i0\",\"max\":1,\"price\":0}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "7777777777777777777777777777777777777777777777777777777777777777i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "free single-edition deploy"
+        },
+        {
+          "type": "inscription",
+          "id": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefi0",
+          "content_type": "text/plain;charset=utf-8",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"7777777777777777777777777777777777777777777777777777777777777777i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "text/plain is accepted; edition 1 of 1"
+        },
+        {
+          "type": "inscription",
+          "id": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"7777777777777777777777777777777777777777777777777777777777777777i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb88ac",
+              "value": "5000000"
+            }
+          ],
+          "comment": "sold out"
+        }
+      ],
+      "results": [
+        "no_deploy",
+        "ok",
+        "ok",
+        "sold_out"
+      ],
+      "delta": [
+        "+D 7777777777777777777777777777777777777777777777777777777777777777i0 d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9i0 1 0 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+        "+M 7777777777777777777777777777777777777777777777777777777777777777i0 1 efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefi0"
+      ],
+      "delta_text_sha256": "310e9c58cc44193451cfcdfcca7ab2952497c2668fa03f4b889b3dd46fbe9be2",
+      "state_root": "5373ec3fea18a17ba66fe55aae1fa04a8d05c6828035f886035f926ef5962ef9",
+      "snapshot_hash": "edf656d9b851be0d2b839ac0845143bd9226cd4c9b87b69a0b355f0d49b3c763"
+    },
+    {
+      "height": 105,
+      "events": [
+        {
+          "type": "inscription",
+          "id": "dadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadai0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"8888888888888888888888888888888888888888888888888888888888888888i0\",\"max\":2,\"price\":9007199254740991}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [
+            "8888888888888888888888888888888888888888888888888888888888888888i0"
+          ],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "1000000"
+            }
+          ],
+          "comment": "largest price: 2^53 - 1 koinu"
+        },
+        {
+          "type": "inscription",
+          "id": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"8888888888888888888888888888888888888888888888888888888888888888i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "9007199254740990"
+            }
+          ],
+          "comment": "one koinu short of the largest price"
+        },
+        {
+          "type": "inscription",
+          "id": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2i0",
+          "content_type": "application/json",
+          "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"8888888888888888888888888888888888888888888888888888888888888888i0\"}",
+          "bound": true,
+          "op_index": 0,
+          "spent": [],
+          "spends_title": false,
+          "outputs": [
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "9007199254740990"
+            },
+            {
+              "script": "76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+              "value": "2"
+            }
+          ],
+          "comment": "outputs can sum past 2^53 (BigInt): 2^53 - 2 + 2 >= price, edition 1"
+        }
+      ],
+      "results": [
+        "ok",
+        "underpaid",
+        "ok"
+      ],
+      "delta": [
+        "+D 8888888888888888888888888888888888888888888888888888888888888888i0 dadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadai0 2 9007199254740991 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac",
+        "+M 8888888888888888888888888888888888888888888888888888888888888888i0 1 f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2i0"
+      ],
+      "delta_text_sha256": "7dd18daf1414b2aec6dd539664ed6ee272c9cbe1a2b0938bab86e508cd691191",
+      "state_root": "3a28ccaf3e45c289415f4b342853370a7e5b5aa4c373bfada71db0eb77f68b17",
+      "snapshot_hash": "bbb659d0e407714e03d362d903d6ef3de61dfcc54acc6b4406bdcc10ed4958d0"
+    }
+  ],
+  "final_snapshot": "drc420-checkpoint/1\nnetwork=regtest\nheight=105\nroot=3a28ccaf3e45c289415f4b342853370a7e5b5aa4c373bfada71db0eb77f68b17\nD 1111111111111111111111111111111111111111111111111111111111111111i0 d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1i0 2 250000000 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac\nD 5555555555555555555555555555555555555555555555555555555555555555i0 d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7i0 2 0 open 6a0568656c6c6f\nD 6666666666666666666666666666666666666666666666666666666666666666i0 d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8d8i0 10 100000000 dogemap 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac\nD 7777777777777777777777777777777777777777777777777777777777777777i0 d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9i0 1 0 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac\nD 8888888888888888888888888888888888888888888888888888888888888888i0 dadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadai0 2 9007199254740991 open 76a914aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa88ac\nM 1111111111111111111111111111111111111111111111111111111111111111i0 1 e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4i0\nM 1111111111111111111111111111111111111111111111111111111111111111i0 2 e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5i0\nM 5555555555555555555555555555555555555555555555555555555555555555i0 1 e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9e9i0\nM 6666666666666666666666666666666666666666666666666666666666666666i0 1 ededededededededededededededededededededededededededededededededi0\nM 7777777777777777777777777777777777777777777777777777777777777777i0 1 efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefi0\nM 8888888888888888888888888888888888888888888888888888888888888888i0 1 f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2i0\n"
+}

@@ -1,0 +1,445 @@
+{
+  "spec": "drc-420",
+  "version": "0.1",
+  "constants": {
+    "marker": "drc-420",
+    "max_payload": 1024,
+    "max_supply": 4294967295,
+    "max_price": 9007199254740991,
+    "max_name": 128,
+    "gates": [
+      "dogemap"
+    ]
+  },
+  "$comment": "Parse cases: a body and content type either parse to the listed op or fail with the listed reason. Whether a parsed op is VALID (bound, spends the source, pays) is decided by vectors/indexer-state.json.",
+  "parse": [
+    {
+      "id": "DRC-001",
+      "description": "minimal deploy",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 5000,
+        "gate": "open",
+        "name": null
+      }
+    },
+    {
+      "id": "DRC-002",
+      "description": "deploy with name and gate",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"Doge Orbit\",\"gate\":\"dogemap\"}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 5000,
+        "gate": "dogemap",
+        "name": "Doge Orbit"
+      }
+    },
+    {
+      "id": "DRC-003",
+      "description": "free deploy (price 0)",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":0}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 0,
+        "gate": "open",
+        "name": null
+      }
+    },
+    {
+      "id": "DRC-004",
+      "description": "mint",
+      "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "mint",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0"
+      }
+    },
+    {
+      "id": "DRC-005",
+      "description": "text/plain with charset",
+      "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\"}",
+      "content_type": "text/plain;charset=utf-8",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "mint",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0"
+      }
+    },
+    {
+      "id": "DRC-006",
+      "description": "unknown keys are ignored (including v)",
+      "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"v\":\"1\",\"price\":1,\"note\":\"x\"}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "mint",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0"
+      }
+    },
+    {
+      "id": "DRC-007",
+      "description": "marker is exact: uppercase",
+      "body": "{\"p\":\"DRC-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "p"
+    },
+    {
+      "id": "DRC-008",
+      "description": "marker is exact: brc-420",
+      "body": "{\"p\":\"brc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "p"
+    },
+    {
+      "id": "DRC-009",
+      "description": "marker is exact: drc-20",
+      "body": "{\"p\":\"drc-20\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "p"
+    },
+    {
+      "id": "DRC-010",
+      "description": "unknown op",
+      "body": "{\"p\":\"drc-420\",\"op\":\"transfer\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "op"
+    },
+    {
+      "id": "DRC-011",
+      "description": "media type",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "image/png",
+      "expect": "fail",
+      "why": "media_type"
+    },
+    {
+      "id": "DRC-012",
+      "description": "no media type",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": null,
+      "expect": "fail",
+      "why": "media_type"
+    },
+    {
+      "id": "DRC-013",
+      "description": "id with uppercase hex",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAi0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "id"
+    },
+    {
+      "id": "DRC-014",
+      "description": "id with leading zero in the index",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaai01\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "id"
+    },
+    {
+      "id": "DRC-015",
+      "description": "id missing",
+      "body": "{\"p\":\"drc-420\",\"op\":\"mint\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "id"
+    },
+    {
+      "id": "DRC-016",
+      "description": "mint with a non-string id",
+      "body": "{\"p\":\"drc-420\",\"op\":\"mint\",\"id\":5}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "id"
+    },
+    {
+      "id": "DRC-017",
+      "description": "max 0",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":0,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "max"
+    },
+    {
+      "id": "DRC-018",
+      "description": "max above 2^32 - 1",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":4294967296,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "max"
+    },
+    {
+      "id": "DRC-019",
+      "description": "max 2^32 - 1 is fine",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":4294967295,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 4294967295,
+        "price": 5000,
+        "gate": "open",
+        "name": null
+      }
+    },
+    {
+      "id": "DRC-020",
+      "description": "max as a string",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":\"10\",\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "max"
+    },
+    {
+      "id": "DRC-021",
+      "description": "max missing",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"price\":1}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "max"
+    },
+    {
+      "id": "DRC-022",
+      "description": "price as a string",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":\"5000\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "price"
+    },
+    {
+      "id": "DRC-023",
+      "description": "price with a fraction",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":1.5}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "number"
+    },
+    {
+      "id": "DRC-024",
+      "description": "price in exponent form",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5e3}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "number"
+    },
+    {
+      "id": "DRC-025",
+      "description": "price above 2^53 - 1",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":9007199254740992}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "number"
+    },
+    {
+      "id": "DRC-026",
+      "description": "price 2^53 - 1 is fine",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":9007199254740991}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 9007199254740991,
+        "gate": "open",
+        "name": null
+      }
+    },
+    {
+      "id": "DRC-027",
+      "description": "negative price",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":-1}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "price"
+    },
+    {
+      "id": "DRC-028",
+      "description": "price missing",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":1}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "price"
+    },
+    {
+      "id": "DRC-029",
+      "description": "duplicate key",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":1,\"max\":500,\"price\":0}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "duplicate_key"
+    },
+    {
+      "id": "DRC-030",
+      "description": "byte-order mark",
+      "body": "﻿{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "json"
+    },
+    {
+      "id": "DRC-031",
+      "description": "trailing garbage",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000} x",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "json"
+    },
+    {
+      "id": "DRC-032",
+      "description": "array, not object",
+      "body": "[{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}]",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "not_object"
+    },
+    {
+      "id": "DRC-033",
+      "description": "JSON whitespace around the object is fine",
+      "body": " \n{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000}\n",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 5000,
+        "gate": "open",
+        "name": null
+      }
+    },
+    {
+      "id": "DRC-034",
+      "description": "name empty",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "name"
+    },
+    {
+      "id": "DRC-035",
+      "description": "name 128 code points is fine",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 5000,
+        "gate": "open",
+        "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "id": "DRC-036",
+      "description": "name 129 code points",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "name"
+    },
+    {
+      "id": "DRC-037",
+      "description": "name counts code points, not UTF-16 units: 128 emoji",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}",
+      "content_type": "application/json",
+      "expect": "ok",
+      "op": {
+        "ok": true,
+        "op": "deploy",
+        "id": "1111111111111111111111111111111111111111111111111111111111111111i0",
+        "max": 10,
+        "price": 5000,
+        "gate": "open",
+        "name": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+      }
+    },
+    {
+      "id": "DRC-038",
+      "description": "name not a string",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":7}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "name"
+    },
+    {
+      "id": "DRC-039",
+      "description": "name null is a bad name, not a missing one",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":null}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "name"
+    },
+    {
+      "id": "DRC-040",
+      "description": "gate unknown (fails closed, never open)",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"gate\":\"holders\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "gate"
+    },
+    {
+      "id": "DRC-041",
+      "description": "gate not a string",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"gate\":true}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "gate"
+    },
+    {
+      "id": "DRC-042",
+      "description": "gate null",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"gate\":null}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "gate"
+    },
+    {
+      "id": "DRC-043",
+      "description": "body over the size limit",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "too_large"
+    },
+    {
+      "id": "DRC-044",
+      "description": "lone surrogate escape",
+      "body": "{\"p\":\"drc-420\",\"op\":\"deploy\",\"id\":\"1111111111111111111111111111111111111111111111111111111111111111i0\",\"max\":10,\"price\":5000,\"name\":\"\\ud800\"}",
+      "content_type": "application/json",
+      "expect": "fail",
+      "why": "surrogate"
+    }
+  ]
+}

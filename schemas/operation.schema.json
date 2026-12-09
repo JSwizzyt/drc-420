@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jonheaven/drc-420/schemas/operation.schema.json",
+  "title": "DRC-420 operation",
+  "description": "Shape of a DRC-420 body. The JSON profile (strict UTF-8, one object, integers only, no duplicate keys, depth <= 32, at most 1024 bytes) and the carrier rules are in docs/INDEXING.md; JSON Schema cannot express them. Unknown keys are ignored by indexers.",
+  "$defs": {
+    "inscriptionId": { "type": "string", "pattern": "^[0-9a-f]{64}i(0|[1-9][0-9]{0,9})$" }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["p", "op", "id", "max", "price"],
+      "properties": {
+        "p": { "const": "drc-420" },
+        "op": { "const": "deploy" },
+        "id": { "$ref": "#/$defs/inscriptionId" },
+        "max": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+        "price": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "gate": { "const": "dogemap" }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["p", "op", "id"],
+      "properties": {
+        "p": { "const": "drc-420" },
+        "op": { "const": "mint" },
+        "id": { "$ref": "#/$defs/inscriptionId" }
+      }
+    }
+  ]
+}

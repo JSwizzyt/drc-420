@@ -1,0 +1,37 @@
+# DRC-420 (Dogecoin)
+
+Canonical public spec: https://github.com/jonheaven/drc-420
+License: MIT
+
+Status (see also README.md and AGENTS.md):
+- Draft 0.1. Reference code and vectors pass (`npm test`). No production indexer or mainnet use yet. Dogex is the intended reference host.
+- Dogecoin counterpart of BRC-420: deploy an inscription you hold with a supply and a price in koinu; anyone mints numbered editions by paying the creator in the mint's own transaction.
+- Marker: p="drc-420". Not DRC-20 (fungible tokens), not BRC-420.
+
+## Protocol: spec.md
+- deploy {p, op:"deploy", id:<source id>, max:1..2^32-1, price:koinu 0..2^53-1, name?, gate?:"dogemap"}
+- mint {p, op:"mint", id:<source id>}
+- Both: i0 of a single-transaction committed reveal, application/json* or text/plain*, <= 1024 bytes, strict JSON profile (integers only).
+- Deploy valid only if its transaction spends the source; first valid deploy per source wins; recipient = scriptPubKey of output 0 of the deploy tx, fixed forever.
+- Mint valid only if deployed, supply left, gate passes (gate "dogemap" = tx spends a canonical ÐMaps title), and outputs of the mint's own tx paying the recipient script sum to >= price.
+- Edition N = Nth valid mint in canonical order. Invalid ops and unfunded payments are ignored, not refunded.
+
+## Indexing (must be identical across implementations)
+- docs/INDEXING.md (0.1.0): carrier, JSON profile, order, deploy/mint validity, records D/M, delta + chained SHA-256 root drc420-state/1, snapshot drc420-checkpoint/1, reorgs
+- vectors/conformance.json (parse cases), vectors/indexer-state.json (worked block log with deltas and roots)
+- reference/drc420-codec.mjs, reference/apply.mjs, reference/state.mjs, reference/json-profile.mjs, reference/make-vectors.mjs
+
+## Building transactions: docs/BUILDING.md
+- Dogecoin facts: committed P2SH reveal, one inscription per tx, 520-byte pushes, 1650-byte scriptSig, dust 1,000,000 koinu soft / 100,000 hard.
+- Payment goes in the reveal transaction. Sign with SIGHASH_ALL.
+
+## Other docs
+- docs/BRC-420.md: what is kept and what is changed from BRC-420
+- docs/DMAPS.md: ÐMaps gate; ÐLand scene pack and build (non-consensus)
+- docs/RECURSION.md: rendering recursive sources (non-consensus)
+- docs/API.md, docs/openapi.yaml: read API contract (no public host yet)
+- docs/committed-envelope.md: the content-binding P2SH lock (vendored from dogemaps)
+
+## Out of scope in the normative specs
+- Royalties that follow the deploy inscription, royalties on resale, batch mints, commit-transaction payment, allowlists, per-address limits, uint64 prices, a v field
+- Indexer source, secrets, or .env files (not in this repository)

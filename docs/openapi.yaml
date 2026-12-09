@@ -1,0 +1,341 @@
+openapi: 3.0.3
+info:
+  title: DRC-420 read API
+  version: "0.1"
+  description: >
+    Read-only routes over a DRC-420 index. A convenience, not an authority: the chain and
+    docs/INDEXING.md decide. Errors are an HTTP status with a plain-text body.
+  license:
+    name: MIT
+servers:
+  - url: https://dogex.command.dog
+    description: Intended reference host (not yet serving these routes)
+tags:
+  - name: DRC-420
+paths:
+  /api/drc420/status:
+    get:
+      tags: [DRC-420]
+      summary: Indexer status and latest state root
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Status" }
+  /api/drc420/source/{source_id}:
+    get:
+      tags: [DRC-420]
+      summary: Collection by source inscription id
+      parameters:
+        - $ref: "#/components/parameters/SourceId"
+      responses:
+        "200":
+          description: The deploy record
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "404":
+          description: The source has no deploy
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/deploy/{deploy_id}:
+    get:
+      tags: [DRC-420]
+      summary: Collection by deploy inscription id
+      parameters:
+        - name: deploy_id
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/InscriptionId" }
+      responses:
+        "200":
+          description: The deploy record
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Collection" }
+        "404":
+          description: Not a valid deploy
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/deploys:
+    get:
+      tags: [DRC-420]
+      summary: Collections in source-id order
+      parameters:
+        - $ref: "#/components/parameters/After"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of collections
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deploys, next]
+                properties:
+                  deploys:
+                    type: array
+                    items: { $ref: "#/components/schemas/Collection" }
+                  next:
+                    type: string
+                    nullable: true
+                    description: The source id to pass as `after`, or null on the last page
+  /api/drc420/mint/{mint_id}:
+    get:
+      tags: [DRC-420]
+      summary: A valid mint
+      parameters:
+        - name: mint_id
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/InscriptionId" }
+      responses:
+        "200":
+          description: The mint record
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Mint" }
+        "404":
+          description: Not a valid mint
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/mints/{source_id}:
+    get:
+      tags: [DRC-420]
+      summary: A collection's mints by edition ascending
+      parameters:
+        - $ref: "#/components/parameters/SourceId"
+        - name: after
+          in: query
+          required: false
+          description: An edition number
+          schema: { type: integer, minimum: 0 }
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of mints
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [mints, next]
+                properties:
+                  mints:
+                    type: array
+                    items: { $ref: "#/components/schemas/Mint" }
+                  next:
+                    type: integer
+                    nullable: true
+        "404":
+          description: The source has no deploy
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/holder/{address}:
+    get:
+      tags: [DRC-420]
+      summary: Valid mints and deploy inscriptions currently held by an address (non-consensus)
+      parameters:
+        - name: address
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/After"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: A page of holdings
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [address, mints, deploys, next]
+                properties:
+                  address: { type: string }
+                  mints:
+                    type: array
+                    items:
+                      type: object
+                      required: [mint_id, source_id, edition]
+                      properties:
+                        mint_id: { $ref: "#/components/schemas/InscriptionId" }
+                        source_id: { $ref: "#/components/schemas/InscriptionId" }
+                        edition: { type: integer }
+                  deploys:
+                    type: array
+                    items:
+                      type: object
+                      required: [deploy_id, source_id]
+                      properties:
+                        deploy_id: { $ref: "#/components/schemas/InscriptionId" }
+                        source_id: { $ref: "#/components/schemas/InscriptionId" }
+                  next:
+                    type: string
+                    nullable: true
+  /api/drc420/state/root:
+    get:
+      tags: [DRC-420]
+      summary: State root at the indexed tip
+      responses:
+        "200":
+          description: Root
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StateRoot" }
+  /api/drc420/state/root/{height}:
+    get:
+      tags: [DRC-420]
+      summary: State root at a height
+      parameters:
+        - $ref: "#/components/parameters/Height"
+      responses:
+        "200":
+          description: Root
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StateRoot" }
+        "404":
+          description: Height not indexed
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/state/delta/{height}:
+    get:
+      tags: [DRC-420]
+      summary: The state delta of a block
+      parameters:
+        - $ref: "#/components/parameters/Height"
+      responses:
+        "200":
+          description: Delta
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, height, prev_root, root, entries, delta_text]
+                properties:
+                  version: { type: string, example: drc420-state/1 }
+                  height: { type: integer }
+                  prev_root: { $ref: "#/components/schemas/Hash" }
+                  root: { $ref: "#/components/schemas/Hash" }
+                  entries:
+                    type: array
+                    items: { type: string }
+                  delta_text:
+                    type: string
+                    nullable: true
+        "404":
+          description: Height not indexed
+          content:
+            text/plain:
+              schema: { type: string }
+  /api/drc420/checkpoint/latest:
+    get:
+      tags: [DRC-420]
+      summary: Full snapshot at the indexed tip
+      responses:
+        "200":
+          description: Snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [version, state_version, height, root, hash, checkpoint]
+                properties:
+                  version: { type: string, example: drc420-checkpoint/1 }
+                  state_version: { type: string, example: drc420-state/1 }
+                  height: { type: integer }
+                  root: { $ref: "#/components/schemas/Hash" }
+                  hash:
+                    allOf:
+                      - $ref: "#/components/schemas/Hash"
+                    description: SHA-256 of the exact `checkpoint` text
+                  checkpoint: { type: string }
+components:
+  parameters:
+    SourceId:
+      name: source_id
+      in: path
+      required: true
+      schema: { $ref: "#/components/schemas/InscriptionId" }
+    Height:
+      name: height
+      in: path
+      required: true
+      schema: { type: integer, minimum: 0 }
+    After:
+      name: after
+      in: query
+      required: false
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+  schemas:
+    InscriptionId:
+      type: string
+      pattern: "^[0-9a-f]{64}i(0|[1-9][0-9]{0,9})$"
+    Hash:
+      type: string
+      pattern: "^[0-9a-f]{64}$"
+    Status:
+      type: object
+      required: [protocol, drc420_live, network, height, state_version, state_root, state_root_height, gate_available]
+      properties:
+        protocol: { type: string, example: drc-420 }
+        drc420_live: { type: boolean }
+        network: { type: string, enum: [dogecoin, testnet, regtest] }
+        height: { type: integer }
+        state_version: { type: string, example: drc420-state/1 }
+        state_root: { $ref: "#/components/schemas/Hash" }
+        state_root_height: { type: integer }
+        gate_available:
+          type: boolean
+          description: False when the host does not apply ÐMaps and so cannot verify gated mints
+    Collection:
+      type: object
+      required: [source_id, deploy_id, name, max, minted, remaining, price, gate, recipient, recipient_address, deploy_height]
+      properties:
+        source_id: { $ref: "#/components/schemas/InscriptionId" }
+        deploy_id: { $ref: "#/components/schemas/InscriptionId" }
+        name: { type: string, nullable: true, description: Non-consensus }
+        max: { type: integer, minimum: 1, maximum: 4294967295 }
+        minted: { type: integer, minimum: 0 }
+        remaining: { type: integer, minimum: 0 }
+        price: { type: integer, minimum: 0, maximum: 9007199254740991, description: koinu }
+        gate: { type: string, enum: [open, dogemap] }
+        recipient:
+          type: string
+          description: Lowercase hex scriptPubKey, or "-" if empty
+        recipient_address:
+          type: string
+          nullable: true
+          description: Non-consensus
+        deploy_height: { type: integer }
+    Mint:
+      type: object
+      required: [mint_id, source_id, deploy_id, edition, max, height, owner]
+      properties:
+        mint_id: { $ref: "#/components/schemas/InscriptionId" }
+        source_id: { $ref: "#/components/schemas/InscriptionId" }
+        deploy_id: { $ref: "#/components/schemas/InscriptionId" }
+        edition: { type: integer, minimum: 1 }
+        max: { type: integer }
+        height: { type: integer }
+        owner: { type: string, nullable: true, description: Non-consensus }
+    StateRoot:
+      type: object
+      required: [version, height, root, last_change_height]
+      properties:
+        version: { type: string, example: drc420-state/1 }
+        height: { type: integer }
+        root: { $ref: "#/components/schemas/Hash" }
+        last_change_height:
+          type: integer
+          nullable: true
