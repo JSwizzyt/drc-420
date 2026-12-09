@@ -215,7 +215,9 @@ test("the state root does not depend on anything but the records", () => {
 // ---------------------------------------------------------------------------------------------
 import { readdirSync } from "node:fs";
 import { parseBody } from "./json-profile.mjs";
-const text = (rel) => readFileSync(join(root, rel), "utf8");
+const text = (rel) => readFileSync(join(root, rel), "utf8").replace(/
+/g, "
+");
 
 test("examples/*.json are valid ops; examples/invalid/*.json fail with the listed reason", () => {
   for (const f of ["deploy-valid", "deploy-free", "deploy-gated", "mint-valid"]) {
