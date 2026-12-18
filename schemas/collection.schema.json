@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "inscriptionId": {
+      "pattern": "^[0-9a-f]{64}i(0|[1-9][0-9]{0,9})$",
+      "type": "string"
+    },
+    "reference": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/inscriptionId"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "id",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "royalty": {
+      "properties": {
+        "address": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "address",
+        "bps"
+      ],
+      "type": "object"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "$id": "https://github.com/jonheaven/drc-420/schemas/collection.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Shapes of the pool, item and collection box records already inscribed on Dogecoin mainnet. See docs/COLLECTIONS.md. This schema does not establish official collection membership, and it does not change the editions rules in docs/INDEXING.md.",
+  "oneOf": [
+    {
+      "properties": {
+        "collection": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "designs": {
+          "items": {
+            "properties": {
+              "colors": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "rareColorway": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "slug": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "tier": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "name",
+              "tier",
+              "colors",
+              "rareColorway"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "op": {
+          "const": "pool"
+        },
+        "p": {
+          "const": "drc-420"
+        },
+        "v": {
+          "const": 1
+        }
+      },
+      "required": [
+        "p",
+        "op",
+        "v",
+        "collection",
+        "designs"
+      ],
+      "title": "pool",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "colorway": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "design": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "finish": {
+          "enum": [
+            "normal",
+            "rare"
+          ]
+        },
+        "op": {
+          "const": "item"
+        },
+        "p": {
+          "const": "drc-420"
+        },
+        "v": {
+          "const": 1
+        }
+      },
+      "required": [
+        "p",
+        "op",
+        "v",
+        "design",
+        "colorway",
+        "finish"
+      ],
+      "title": "item",
+      "type": "object"
+    },
+    {
+      "properties": {
+        "box": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "collection": {
+          "properties": {
+            "id": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "supply": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "supply"
+          ],
+          "type": "object"
+        },
+        "deploy": {
+          "$ref": "#/$defs/inscriptionId"
+        },
+        "items": {
+          "items": {
+            "properties": {
+              "n": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "s": {
+                "$ref": "#/$defs/sha256"
+              }
+            },
+            "required": [
+              "n",
+              "s"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "type": "array"
+        },
+        "op": {
+          "const": "box"
+        },
+        "p": {
+          "const": "drc-420"
+        },
+        "preview": {
+          "properties": {
+            "image": {
+              "$ref": "#/$defs/reference"
+            },
+            "model": {
+              "$ref": "#/$defs/reference"
+            }
+          },
+          "required": [
+            "image",
+            "model"
+          ],
+          "type": "object"
+        },
+        "royalty": {
+          "$ref": "#/$defs/royalty"
+        },
+        "v": {
+          "const": 1
+        }
+      },
+      "required": [
+        "p",
+        "op",
+        "v",
+        "box",
+        "items"
+      ],
+      "title": "collection box",
+      "type": "object"
+    }
+  ],
+  "title": "DRC-420 collection record (proposal)"
+}

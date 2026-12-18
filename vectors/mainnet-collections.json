@@ -1,0 +1,42 @@
+{
+  "deliveredBoxes": "https://dogenames.market/api/doge-box",
+  "invalidOrUnofficialCases": [
+    "a box-shaped record absent from the delivered list is not official, however exact its shape",
+    "a box with nine or eleven items is malformed",
+    "an item whose content SHA-256 differs from the box entry does not verify as that item",
+    "an item design or colourway absent from the inscribed pool is malformed for that collection"
+  ],
+  "network": "dogecoin",
+  "note": "Fetch inscription content from any Doginals source and verify it directly. Inscription numbers are source-assigned labels. Official box membership comes from the delivered list, never from record shape alone.",
+  "records": [
+    {
+      "expect": "p drc-420, op deploy, v 1, max 10000, price as decimal string, royalty bps 500",
+      "inscriptionId": "802fe0fdcdf361c4295396c0a57f393008ab7a4072ce1e8312817476665d1b2di0",
+      "inscriptionNumber": 180330795,
+      "role": "flagship deploy"
+    },
+    {
+      "expect": "p drc-420, op pool, v 1, 64 designs",
+      "inscriptionId": "4cdf891589f2922a762e166f9684f30efc558f159b7ee9014d0b0f9b5483e6bdi0",
+      "inscriptionNumber": 180330816,
+      "role": "design pool"
+    },
+    {
+      "inscriptionId": "7163895f1fa12204b63a9878d519ca72083553ef12f4d62f28ebe444548961eci0",
+      "inscriptionNumber": 180330245,
+      "role": "3D crate model"
+    },
+    {
+      "inscriptionId": "618cc772ee43daeb7cfb5acab8229559c7a6f96c14ad92fba5e9e7fe73e53a56i0",
+      "inscriptionNumber": 180330126,
+      "role": "preview image"
+    },
+    {
+      "expect": "p drc-420, op box, v 1, box 51, exactly 10 item number/hash entries, deploy and preview references, royalty bps 500",
+      "inscriptionId": "cc394f34ab638c73d6c2de18c18794d6c863bf1675af63285fc44457c445b4d7i0",
+      "inscriptionNumber": 180338902,
+      "role": "Doge Box 51"
+    }
+  ],
+  "status": "proposal; public mainnet references, not generated editions conformance vectors"
+}

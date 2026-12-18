@@ -39,6 +39,7 @@ DRC-420 is meant to be explained on one page and checked by anyone. Every rule b
 | Comparing to BRC-420 | [docs/BRC-420.md](docs/BRC-420.md) |
 | Using it with Dogemaps | [docs/DMAPS.md](docs/DMAPS.md) |
 | Rendering recursive assets | [docs/RECURSION.md](docs/RECURSION.md) |
+| Reviewing inscribed mainnet collections | [docs/COLLECTIONS.md](docs/COLLECTIONS.md) (proposal; does not change Draft 0.1 editions state) |
 | An AI agent | [AGENTS.md](AGENTS.md) and [llms.txt](llms.txt) |
 
 ### The two bodies
